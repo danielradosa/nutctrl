@@ -1,9 +1,12 @@
 {
   "name": "nutctrl",
+  "productName": "NUTCTRL",
   "private": true,
   "version": "0.1.0",
   "description": "Keyboard configuration app, starting with the Weikav NUT75.",
+  "author": "Daniel Radosa",
   "type": "module",
+  "main": "electron/main.js",
   "engines": {
     "node": ">=22.12"
   },
@@ -13,13 +16,67 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
-    "format": "prettier --write . && node scripts/strip-final-newlines.js"
+    "format": "prettier --write . && node scripts/strip-final-newlines.js",
+    "app": "vite build && electron .",
+    "dist:mac": "vite build && electron-builder --mac",
+    "dist:win": "vite build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.danielradosa.nutctrl",
+    "productName": "NUTCTRL",
+    "copyright": "Copyright © 2026 Daniel Radosa",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "${productName} ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "NUTCTRL"
+    }
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.6",
     "@types/w3c-web-hid": "^1.0.7",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "prettier": "^3.10.1",
     "prettier-plugin-svelte": "^4.2.0",
     "svelte": "^5.59.1",

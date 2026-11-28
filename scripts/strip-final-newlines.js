@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
-const skipped = new Set(['node_modules', '.git', 'dist']);
+const skipped = new Set(['node_modules', '.git', 'dist', 'release', '.claude']);
 const textExtensions = new Set([
   '.ts',
   '.js',
