@@ -50,6 +50,10 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.whenReady().then(() => {
+    // Lets a Weikav board reconnect on its own. Any other device still has to be chosen in the dialog.
+    session.defaultSession.setDevicePermissionHandler(
+      ({ deviceType, device }) => deviceType === 'hid' && device.vendorId === 0x0c45,
+    );
     session.defaultSession.on('select-hid-device', (event, details, callback) => {
       event.preventDefault();
       chooseHidDevice(details.deviceList).then(callback, () => callback());

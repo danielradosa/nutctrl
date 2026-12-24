@@ -9,6 +9,7 @@ export interface Driver {
 
   readKeymap(): Promise<string[][]>;
   writeKeymap(map: string[][]): Promise<void>;
-  readLight(): Promise<Light>;
+  // null when the board runs an effect the app doesn't have.
+  readLight(): Promise<Light | null>;
   writeLight(light: Light): Promise<void>;
 }

@@ -110,7 +110,7 @@
   </div>
 
   <div class="bar note">
-    <p class="sub" id="cfgmsg">{hint}</p>
+    <p class="sub" id="cfgmsg" role="status">{hint}</p>
     <span class="spacer"></span>
     <button class="ghost" id="copy" hidden={!!app.naming} onclick={copy}>Copy config as JSON</button>
   </div>

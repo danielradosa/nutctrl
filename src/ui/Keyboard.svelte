@@ -99,7 +99,7 @@
       id="board"
       data-fx={lt.fx}
       data-click={app.view === 'device' ? '0' : '1'}
-      style:--led={lt.color}
+      style:--led={lt.fx === 'wave' ? '#ff8a00' : lt.color}
       style:--led-a={(lt.bri / 100).toFixed(2)}
       style:--spd="{((11 - lt.spd) * 0.6).toFixed(1)}s"
       style:--main={app.layout.mainUnits}
@@ -127,6 +127,7 @@
           {:else}
             {@render keycap(it)}
           {/if}
+          {#if n === 0}<div class="vgap"></div>{/if}
         {/each}
       </div>
     </div>
@@ -179,6 +180,7 @@
     width: calc(var(--u) * var(--main));
   }
   .vgap {
+    flex: none;
     height: calc(var(--u) / 2);
   }
   .side {
@@ -342,8 +344,8 @@
 
   .wheel {
     flex: none;
-    height: calc(var(--u) / 2);
-    padding: 2px;
+    height: var(--u);
+    padding: calc(var(--u) / 4) 2px;
   }
   .wheel i {
     display: block;

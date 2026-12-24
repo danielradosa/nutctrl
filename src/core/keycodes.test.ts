@@ -17,6 +17,8 @@ describe('keycodes', () => {
   it('copes with a keycode it does not know', () => {
     expect(label('NOPE')).toBe('?');
     expect(groupOf('NOPE')).toBe(-1);
+    expect(label('X0D00000C')).toBe('•');
+    expect(fullName('X0D00000C')).toBe('Built-in function 0D00000C');
   });
 
   it('finds the group a keycode is in', () => {

@@ -4,6 +4,7 @@ import { NUT75 } from '../core/boards/weikav-nut75';
 import { EMPTY_NAME, copyMap, exportJson, nameProblem, nextName, same, type Config, type Store } from '../core/config';
 import { DemoDriver } from '../core/drivers/demo';
 import type { Driver } from '../core/drivers/driver';
+import { Nut75Driver, openNut75 } from '../core/drivers/nut75';
 import { fullName, groupOf } from '../core/keycodes';
 import { QUICK_SETS, copyLight, freshLight, type Effect, type Light } from '../core/lighting';
 import { prune, toggleGroup, type GroupId } from '../core/selection';
@@ -25,7 +26,9 @@ class App {
     map: copyMap(this.defaults),
     light: freshLight(this.keys.length),
   };
-  readonly driver: Driver = new DemoDriver(this.defaults, this.empty.light);
+  readonly #demo = new DemoDriver(this.defaults, this.empty.light);
+  driver = $state.raw<Driver>(this.#demo);
+  busy = $state(false);
   readonly quickSets = QUICK_SETS.map((set) => this.keys.filter((k) => set.has(k)).map((k) => k.i));
   readonly #storage = browserStorage();
   readonly #byDom = new Map(this.keys.flatMap((k) => (k.dom ? [[k.dom, k.i] as const] : [])));
@@ -56,6 +59,57 @@ class App {
   constructor() {
     this.#loadDraft();
     this.readHash();
+    const hid = globalThis.navigator?.hid;
+    hid?.addEventListener('connect', () => this.connect(false));
+    hid?.addEventListener('disconnect', ({ device }) => {
+      if (!(this.driver instanceof Nut75Driver) || this.driver.device !== device) return;
+      this.driver = this.#demo;
+      this.flash = 'Keyboard disconnected.';
+    });
+    this.connect(false);
+  }
+
+  async #withBoard(work: () => Promise<string>): Promise<void> {
+    if (this.busy) return;
+    this.busy = true;
+    try {
+      this.flash = await work();
+    } catch (err) {
+      this.flash = err instanceof Error ? err.message : String(err);
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  connect(ask: boolean): Promise<void> {
+    return this.#withBoard(async () => {
+      if (this.driver.connected) return this.flash;
+      const driver = await openNut75(ask);
+      if (!driver) return ask ? 'No keyboard chosen.' : this.flash;
+      this.driver = driver;
+      return 'NUT75 connected.';
+    });
+  }
+
+  readBoard(): Promise<void> {
+    return this.#withBoard(async () => {
+      const map = await this.driver.readKeymap();
+      const light = await this.driver.readLight();
+      this.discard();
+      this.map = map;
+      if (!light)
+        return "Keymap read. The keyboard runs a light effect NUTCTRL doesn't have, so lighting is unchanged.";
+      this.light = light;
+      return 'Read from the keyboard.';
+    });
+  }
+
+  writeBoard(): Promise<void> {
+    return this.#withBoard(async () => {
+      await this.driver.writeKeymap(this.map);
+      await this.driver.writeLight(this.light);
+      return 'Written to the keyboard.';
+    });
   }
 
   get onEmpty(): boolean {
@@ -187,8 +241,12 @@ class App {
     this.group = group;
   }
 
+  isFixed(i: number | null): boolean {
+    return i != null && this.layer === 1 && this.board.fnFixed.includes(this.keys[i].kc);
+  }
+
   assign(code: string): void {
-    if (this.sel == null) return;
+    if (this.sel == null || this.isFixed(this.sel)) return;
     this.flash = '';
     this.map[this.layer][this.sel] = code;
   }

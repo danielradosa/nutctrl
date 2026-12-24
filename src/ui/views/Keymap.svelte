@@ -6,6 +6,7 @@
   const current = $derived(app.sel == null ? null : app.map[app.layer][app.sel]);
   const original = $derived(app.sel == null ? null : app.defaults[app.layer][app.sel]);
   const key = $derived(app.sel == null ? null : app.keys[app.sel]);
+  const fixed = $derived(app.isFixed(app.sel));
 </script>
 
 <section class="panel" hidden={app.view !== 'keymap'}>
@@ -14,7 +15,9 @@
       <h3>Assign a key</h3>
       <p class="sub">
         {#if key && current && original}
-          <strong>{fullName(current)}</strong>{where(key)} · {key.w}u wide · default {label(original)}
+          <strong>{fullName(current)}</strong>{where(key)} · {key.w}u wide · {fixed
+            ? 'fixed by the keyboard'
+            : `default ${label(original)}`}
         {:else}
           <strong>No key selected</strong>Click a key on the board to remap it. Click it again to deselect it.
         {/if}
@@ -39,7 +42,7 @@
         title={KC[id].name}
         aria-label={KC[id].name}
         aria-pressed={id === current ? 'true' : 'false'}
-        disabled={app.sel == null}
+        disabled={app.sel == null || fixed}
         onclick={() => app.assign(id)}
       >
         {KC[id].label}
