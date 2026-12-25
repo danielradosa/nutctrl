@@ -70,6 +70,14 @@ describe('reading a factory NUT75', () => {
     expect(driver.summary).toBe('2.4 GHz dongle, battery 96%, charging');
   });
 
+  it('leaves the battery out when the power switch is off', async () => {
+    const { board, driver } = setup();
+    board.productId = 0x880c;
+    board.tables[0x10][17] = 0;
+    await driver.open();
+    expect(driver.summary).toBe('USB cable');
+  });
+
   it("matches the app's default keymap on both layers", async () => {
     expect(await setup().driver.readKeymap()).toEqual(defaultMaps(NUT75, keys));
   });

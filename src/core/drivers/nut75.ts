@@ -123,7 +123,9 @@ export class Nut75Driver implements Driver {
     const info = await this.#read(CMD.getInfo, 48);
     this.firmware = `${+byte(info[9])}.${byte(info[8])}`;
     this.connection = this.device.productId === CABLE.productId ? 'USB cable' : '2.4 GHz dongle';
-    this.summary = `${this.connection}, battery ${info[17]}%${info[18] ? ', charging' : ''}`;
+    // With the power switch off the battery is cut off: the board runs from the cable and reports 0%, charging.
+    const battery = info[17] ? `, battery ${info[17]}%${info[18] ? ', charging' : ''}` : '';
+    this.summary = this.connection + battery;
   }
 
   async readKeymap(): Promise<string[][]> {
