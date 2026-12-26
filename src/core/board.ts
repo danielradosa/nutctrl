@@ -19,6 +19,7 @@ export interface Board {
   rows: (KeyDef | Gap)[][];
   side: (KeyDef | Wheel)[];
   fnDefaults: Record<string, string>;
+  fnFixed: string[];
 }
 
 export interface Key {

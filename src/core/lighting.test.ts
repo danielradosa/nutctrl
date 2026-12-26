@@ -34,11 +34,11 @@ describe('lighting', () => {
   });
 
   it('has the expected quick-select sets on the NUT75', () => {
-    expect(setSize('All keys')).toBe(82);
+    expect(setSize('All keys')).toBe(81);
     expect(setSize('Letters')).toBe(26);
     expect(setSize('Numbers')).toBe(10);
     expect(setSize('F row')).toBe(12);
-    expect(setSize('Modifiers')).toBe(9);
+    expect(setSize('Modifiers')).toBe(8);
     expect(setSize('Arrows')).toBe(4);
     expect(setSize('WASD')).toBe(4);
   });

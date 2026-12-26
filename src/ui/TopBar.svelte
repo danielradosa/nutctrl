@@ -6,11 +6,28 @@
   <h1>NUTCTRL</h1>
   <div class="topmain">
     <span class="device">
-      <i class="led" title={app.driver.connected ? 'Connected' : 'No hardware connected'}></i>
+      <i
+        class="led"
+        class:on={app.driver.connected}
+        title={app.driver.connected ? 'Connected' : 'No hardware connected'}
+      ></i>
       <b>{app.board.name}</b>
       <span>{app.driver.summary}</span>
     </span>
-    <button disabled title="Needs a connected board. Writing to hardware is not built yet.">Write to board</button>
+    <span class="actions">
+      {#if app.driver.connected}
+        <button
+          disabled={app.busy || app.dirty}
+          title={app.dirty ? 'Save or discard your changes first.' : ''}
+          onclick={() => app.readBoard()}
+        >
+          Read from board
+        </button>
+        <button disabled={app.busy} onclick={() => app.writeBoard()}>Write to board</button>
+      {:else}
+        <button disabled={app.busy} onclick={() => app.connect(true)}>Connect keyboard</button>
+      {/if}
+    </span>
   </div>
 </header>
 
@@ -69,6 +86,15 @@
     border-radius: 50%;
     background: #c3ccd2;
     box-shadow: inset 0 0 0 1px rgb(16 24 29 / 0.12);
+  }
+  .led.on {
+    background: var(--cyan-lit);
+    box-shadow: 0 0 0.6rem var(--cyan-lit);
+  }
+  .actions {
+    display: flex;
+    flex: none;
+    gap: var(--2);
   }
 
   @media (max-width: 56rem) {

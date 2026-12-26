@@ -6,6 +6,23 @@ All notable changes to NUTCTRL are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Real NUT75 support over the 2.4 GHz dongle or USB cable: connect, read the keymap and lights from the board, and write
+  them to it. Only keys you can edit are changed, and the keymap is read back to check it.
+- Keycodes for the NUT75's built-in functions: Bluetooth, 2.4 GHz and USB switching, battery level, side and wheel
+  lights, effect speed, Windows lock and more.
+
+### Changed
+
+- The board now matches the real NUT75: 81 keys, no Right Alt, Del at the end of the F row, and Home, End, Page Up and
+  Page Down above the wheel. Saved configs are moved over.
+- The Fn layer starts from the factory one. Fn with F1 to F12 is fixed by the keyboard and can't be remapped.
+
+### Removed
+
+- The "Lighting on / off" keycode, which the NUT75 doesn't have.
+
 ## [0.1.0] - 2026-11-28
 
 The first release.

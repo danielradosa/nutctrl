@@ -33,11 +33,12 @@
         <li><i class="tag ok">works</i>Lighting effects and per-key colours</li>
         <li><i class="tag ok">works</i>Named configs you can rename, kept in this browser</li>
         <li><i class="tag ok">works</i>Key tester from your current keyboard</li>
-        <li><i class="tag next">next</i>Read VID, PID and HID reports from the NUT75</li>
-        <li><i class="tag next">next</i>Read and write the real keymap and lights</li>
+        <li><i class="tag ok">works</i>Read and write the NUT75's own keymap and lights</li>
         <li><i class="tag">later</i>Macros, wheel mapping, light bars</li>
       </ul>
-      <p class="sub">The Fn layer defaults here are examples, not the NUT75 factory layer.</p>
+      <p class="sub">
+        Fn with F1 to F12 is fixed by the keyboard. A dot marks a built-in function the manual doesn't name.
+      </p>
     </div>
   </div>
 
@@ -46,8 +47,7 @@
       <div>
         <h3>Find a board</h3>
         <p class="sub">
-          Lists a USB keyboard's vendor ID, product ID and HID interfaces. This is the first step to speaking its
-          protocol.
+          Lists a USB keyboard's vendor ID, product ID and HID interfaces, for adding support for other boards.
         </p>
       </div>
       <button onclick={look}>Look for a USB board</button>
@@ -97,10 +97,6 @@
   .tag.ok {
     background: var(--cyan-tint);
     color: var(--cyan);
-  }
-  .tag.next {
-    background: var(--orange-tint);
-    color: var(--orange);
   }
   pre {
     margin: var(--4) 0 0;

@@ -36,15 +36,15 @@ describe('comparing configs', () => {
 
 describe('validConfig', () => {
   it('accepts a config for this board', () => {
-    expect(validConfig(config('A'), 82, 2)).toBe(true);
+    expect(validConfig(config('A'), 81, 2)).toBe(true);
   });
 
   it('rejects the wrong shape', () => {
-    expect(validConfig(null, 82, 2)).toBe(false);
-    expect(validConfig({ ...config('A'), name: 5 }, 82, 2)).toBe(false);
+    expect(validConfig(null, 81, 2)).toBe(false);
+    expect(validConfig({ ...config('A'), name: 5 }, 81, 2)).toBe(false);
     expect(validConfig(config('A'), 61, 2)).toBe(false);
-    expect(validConfig(config('A'), 82, 3)).toBe(false);
-    expect(validConfig({ ...config('A'), light: { ...freshLight(82), color: 'red' } }, 82, 2)).toBe(false);
+    expect(validConfig(config('A'), 81, 3)).toBe(false);
+    expect(validConfig({ ...config('A'), light: { ...freshLight(81), color: 'red' } }, 81, 2)).toBe(false);
   });
 });
 
@@ -78,7 +78,7 @@ describe('exportJson', () => {
     const out = JSON.parse(exportJson(NUT75, c.name, c.map, c.light));
     expect(out).toMatchObject({ app: 'nutctrl', version: 0, board: 'weikav-nut75', name: 'Work' });
     expect(out.layers.map((l: { name: string }) => l.name)).toEqual(['Base', 'Fn']);
-    expect(out.layers[0].keys).toHaveLength(82);
+    expect(out.layers[0].keys).toHaveLength(81);
     expect(out.lighting.fx).toBe('off');
   });
 });
